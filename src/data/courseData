@@ -1,0 +1,279 @@
+
+const courseData = {
+  Database: {
+    Beginner: [
+      { title: "Database Fundamentals", desc: "Intro to database concepts and models." },
+      { title: "SQL Basics", desc: "Learn to query databases using SQL." },
+      { title: "Relational Database Design", desc: "Understanding tables and normalization." },
+      { title: "NoSQL Introduction", desc: "Overview of NoSQL databases." },
+      { title: "Data Modeling Basics", desc: "How to model data for applications." },
+    ],
+    Intermediate: [
+      { title: "Advanced SQL Queries", desc: "Complex joins, subqueries, and indexing." },
+      { title: "Database Performance Tuning", desc: "Optimizing database queries." },
+      { title: "Transactions and Concurrency", desc: "Managing data integrity in multi-user environments." },
+      { title: "Using MongoDB", desc: "Practical NoSQL database management." },
+      { title: "Database Security", desc: "Protecting your data." },
+      { title: "Stored Procedures & Triggers", desc: "Automating database tasks." },
+    ],
+    Advanced: [
+      { title: "Distributed Databases", desc: "Databases in distributed systems." },
+      { title: "Data Warehousing & ETL", desc: "Building and managing data warehouses." },
+      { title: "Big Data and Hadoop", desc: "Handling large scale data with Hadoop ecosystem." },
+      { title: "Advanced NoSQL Databases", desc: "Deep dive into Cassandra, CouchDB, etc." },
+      { title: "Database Architecture", desc: "Designing scalable database systems." },
+    ],
+  },
+
+  Java: {
+    Beginner: [
+      { title: "Java Basics", desc: "Syntax and fundamentals of Java programming." },
+      { title: "Object-Oriented Programming in Java", desc: "Core OOP concepts in Java." },
+      { title: "Java Data Types and Variables", desc: "Understanding Java data structures." },
+      { title: "Java Control Structures", desc: "If, loops, switch, and control flow." },
+      { title: "Java Exception Handling", desc: "Try, catch, throw basics." },
+    ],
+    Intermediate: [
+      { title: "Java Collections Framework", desc: "Lists, sets, maps and more." },
+      { title: "Multithreading in Java", desc: "Concurrency concepts and thread management." },
+      { title: "Java Input/Output", desc: "File handling and serialization." },
+      { title: "Java GUI Development", desc: "Building interfaces with Swing." },
+      { title: "Java Networking", desc: "Socket programming basics." },
+      { title: "Java Lambda Expressions", desc: "Functional programming in Java." },
+    ],
+    Advanced: [
+      { title: "Java Spring Framework", desc: "Building web apps with Spring Boot." },
+      { title: "Java Design Patterns", desc: "Common patterns and best practices." },
+      { title: "JVM Internals", desc: "How Java works under the hood." },
+      { title: "Advanced Java Concurrency", desc: "Locks, threads, and executors." },
+      { title: "Java Performance Tuning", desc: "Optimizing your Java applications." },
+    ],
+  },
+
+  React: {
+    Beginner: [
+      { title: "React Basics", desc: "Components, props, and state." },
+      { title: "JSX and Rendering", desc: "Understanding JSX syntax." },
+      { title: "React Event Handling", desc: "Managing events and user interaction." },
+      { title: "React State Management", desc: "Using useState and hooks basics." },
+      { title: "React Forms", desc: "Controlled and uncontrolled forms." },
+    ],
+    Intermediate: [
+      { title: "React Router", desc: "Client-side routing basics." },
+      { title: "React Context API", desc: "Global state without Redux." },
+      { title: "React Hooks Advanced", desc: "useEffect, useMemo, and custom hooks." },
+      { title: "Testing React Apps", desc: "Using Jest and React Testing Library." },
+      { title: "Styling React Components", desc: "CSS modules, styled-components." },
+      { title: "Performance Optimization", desc: "React memo, lazy loading." },
+    ],
+    Advanced: [
+      { title: "Redux Fundamentals", desc: "Managing app state with Redux." },
+      { title: "Advanced Redux", desc: "Middleware, thunks, sagas." },
+      { title: "React Native Introduction", desc: "Building mobile apps with React Native." },
+      { title: "Server-Side Rendering", desc: "Next.js basics." },
+      { title: "React Architecture Patterns", desc: "Best practices for large apps." },
+    ],
+  },
+
+  "Operating System": {
+    Beginner: [
+      { title: "Operating System Concepts", desc: "Basics of OS and process management." },
+      { title: "File Systems", desc: "How OS manages files and directories." },
+      { title: "Process Scheduling", desc: "Understanding CPU scheduling algorithms." },
+      { title: "Memory Management", desc: "Paging, segmentation, and virtual memory." },
+      { title: "Introduction to Linux", desc: "Basic Linux commands and shell." },
+    ],
+    Intermediate: [
+      { title: "Concurrency & Synchronization", desc: "Locks, semaphores, and monitors." },
+      { title: "Deadlocks", desc: "Detection, prevention, and recovery." },
+      { title: "Device Drivers", desc: "How OS interacts with hardware." },
+      { title: "Linux System Programming", desc: "System calls and processes." },
+      { title: "Kernel Architecture", desc: "Monolithic and microkernel designs." },
+      { title: "File System Internals", desc: "How file systems are implemented." },
+    ],
+    Advanced: [
+      { title: "Distributed Operating Systems", desc: "OS for distributed systems." },
+      { title: "Real-Time Operating Systems", desc: "Design and implementation." },
+      { title: "Security in OS", desc: "Access controls and encryption." },
+      { title: "Virtualization and Containers", desc: "Docker, KVM, and VM internals." },
+      { title: "Advanced Kernel Programming", desc: "Writing kernel modules." },
+    ],
+  },
+
+  Frontend: {
+    Beginner: [
+      { title: "HTML5 Basics", desc: "Webpage structure and semantics." },
+      { title: "CSS3 Fundamentals", desc: "Styling and layouts." },
+      { title: "JavaScript Essentials", desc: "Core JS programming." },
+      { title: "Responsive Web Design", desc: "Media queries and flexible layouts." },
+      { title: "DOM Manipulation", desc: "Interacting with HTML elements." },
+    ],
+    Intermediate: [
+      { title: "Advanced CSS", desc: "Flexbox, Grid, and animations." },
+      { title: "JavaScript ES6+", desc: "Modern JS features." },
+      { title: "Bootstrap Framework", desc: "Using Bootstrap for rapid UI development." },
+      { title: "Accessibility in Web", desc: "Building accessible apps." },
+      { title: "Webpack & Babel", desc: "Frontend build tools." },
+      { title: "Performance Optimization", desc: "Improving page load and responsiveness." },
+    ],
+    Advanced: [
+      { title: "Progressive Web Apps", desc: "Offline-first apps." },
+      { title: "Advanced JavaScript Patterns", desc: "Closures, modules, and more." },
+      { title: "Single Page Applications", desc: "SPA architecture and routing." },
+      { title: "Frontend Testing", desc: "Jest, Cypress, and other tools." },
+      { title: "Web Security Basics", desc: "XSS, CSRF, and more." },
+    ],
+  },
+
+  Backend: {
+    Beginner: [
+      { title: "Node.js Basics", desc: "Server-side JavaScript fundamentals." },
+      { title: "Express.js Introduction", desc: "Building simple APIs." },
+      { title: "RESTful APIs", desc: "Design principles and implementation." },
+      { title: "Databases for Backend", desc: "Introduction to SQL and NoSQL." },
+      { title: "Authentication Basics", desc: "Sessions and cookies." },
+    ],
+    Intermediate: [
+      { title: "Middleware in Express", desc: "Using and writing middleware." },
+      { title: "Asynchronous Programming", desc: "Promises, async/await." },
+      { title: "API Security", desc: "JWT, OAuth, and encryption." },
+      { title: "GraphQL Basics", desc: "Alternative to REST APIs." },
+      { title: "Microservices Architecture", desc: "Designing distributed systems." },
+      { title: "Testing Backend APIs", desc: "Using tools like Postman and Jest." },
+    ],
+    Advanced: [
+      { title: "Scaling Node.js Applications", desc: "Load balancing and clustering." },
+      { title: "Serverless Architecture", desc: "Using AWS Lambda, Azure Functions." },
+      { title: "Advanced Database Integration", desc: "Transactions and ORMs." },
+      { title: "Backend Performance Tuning", desc: "Profiling and optimization." },
+      { title: "Containerizing Backend Apps", desc: "Docker and Kubernetes." },
+    ],
+  },
+
+  "Full Stack": {
+    Beginner: [
+      { title: "Intro to Full Stack Development", desc: "Basics of client and server." },
+      { title: "HTML, CSS & JavaScript", desc: "Building frontend basics." },
+      { title: "Node.js & Express", desc: "Simple backend API." },
+      { title: "Connecting Frontend & Backend", desc: "AJAX and Fetch API." },
+      { title: "Deploying Simple Apps", desc: "Introduction to deployment." },
+    ],
+    Intermediate: [
+      { title: "React + Node.js Full Stack", desc: "Build apps with React frontend." },
+      { title: "Database Integration", desc: "Using MongoDB or SQL with apps." },
+      { title: "User Authentication", desc: "JWT and OAuth integration." },
+      { title: "REST APIs Design", desc: "Building scalable APIs." },
+      { title: "Testing Full Stack Apps", desc: "Unit and integration testing." },
+      { title: "Version Control with Git", desc: "Collaborative development." },
+    ],
+    Advanced: [
+      { title: "Microservices Full Stack", desc: "Decoupled services architecture." },
+      { title: "GraphQL Full Stack", desc: "APIs with GraphQL and React." },
+      { title: "CI/CD Pipelines", desc: "Automating deployment." },
+      { title: "Cloud Deployment", desc: "Using AWS, Azure, GCP." },
+      { title: "Performance & Security", desc: "Advanced optimization techniques." },
+    ],
+  },
+
+  "Software Testing": {
+    Beginner: [
+      { title: "Introduction to Software Testing", desc: "Fundamentals of testing." },
+      { title: "Manual Testing Basics", desc: "Writing test cases and test plans." },
+      { title: "Types of Testing", desc: "Unit, Integration, System, Acceptance." },
+      { title: "Bug Tracking", desc: "Using tools like Jira." },
+      { title: "Test Documentation", desc: "How to document tests effectively." },
+    ],
+    Intermediate: [
+      { title: "Automated Testing", desc: "Selenium and test automation basics." },
+      { title: "API Testing", desc: "Testing REST APIs with Postman." },
+      { title: "Performance Testing", desc: "Load and stress testing tools." },
+      { title: "Test-Driven Development", desc: "TDD best practices." },
+      { title: "Continuous Testing", desc: "Integrating testing into CI/CD." },
+      { title: "Security Testing", desc: "Basics of pen testing and vulnerability scans." },
+    ],
+    Advanced: [
+      { title: "Advanced Test Automation", desc: "Frameworks and custom tools." },
+      { title: "Mobile App Testing", desc: "Testing Android and iOS apps." },
+      { title: "Behavior Driven Development", desc: "BDD with Cucumber and Gherkin." },
+      { title: "Testing Strategies", desc: "Risk-based and exploratory testing." },
+      { title: "Quality Assurance Management", desc: "Managing QA teams and processes." },
+    ],
+  },
+
+  "Data Analysis": {
+    Beginner: [
+      { title: "Introduction to Data Analysis", desc: "Basics concepts and tools." },
+      { title: "Excel for Data Analysis", desc: "Using spreadsheets effectively." },
+      { title: "Data Visualization Basics", desc: "Using charts and graphs." },
+      { title: "Statistics Fundamentals", desc: "Descriptive stats and probability." },
+      { title: "Data Cleaning Techniques", desc: "Preparing data for analysis." },
+    ],
+    Intermediate: [
+      { title: "Python for Data Analysis", desc: "Pandas, NumPy basics." },
+      { title: "SQL for Data Analysts", desc: "Querying data efficiently." },
+      { title: "Data Mining Concepts", desc: "Extracting patterns from data." },
+      { title: "Intermediate Statistics", desc: "Hypothesis testing and regression." },
+      { title: "Dashboard Creation", desc: "Using Tableau or Power BI." },
+      { title: "Data Storytelling", desc: "Communicating insights." },
+    ],
+    Advanced: [
+      { title: "Advanced Statistical Modeling", desc: "Predictive analytics." },
+      { title: "Big Data Analytics", desc: "Handling large datasets." },
+      { title: "Machine Learning Introduction", desc: "Basic ML algorithms." },
+      { title: "Data Science Workflow", desc: "From data wrangling to deployment." },
+      { title: "Automated Reporting", desc: "Creating pipelines and reports." },
+    ],
+  },
+
+  "Data Science": {
+    Beginner: [
+      { title: "Data Science Fundamentals", desc: "Key concepts and tools." },
+      { title: "Python for Data Science", desc: "Basic programming skills." },
+      { title: "Statistics and Probability", desc: "Essential math for DS." },
+      { title: "Data Wrangling", desc: "Cleaning and transforming data." },
+      { title: "Data Visualization", desc: "Plotting with Matplotlib and Seaborn." },
+    ],
+    Intermediate: [
+      { title: "Machine Learning Basics", desc: "Supervised and unsupervised learning." },
+      { title: "Natural Language Processing", desc: "Text data analysis." },
+      { title: "Model Evaluation", desc: "Metrics and validation techniques." },
+      { title: "Data Science Projects", desc: "Building real-world solutions." },
+      { title: "Deep Learning Introduction", desc: "Neural networks and TensorFlow." },
+      { title: "Big Data Tools", desc: "Spark and Hadoop basics." },
+    ],
+    Advanced: [
+      { title: "Advanced Machine Learning", desc: "Ensemble methods and boosting." },
+      { title: "Deep Learning Advanced", desc: "CNNs, RNNs, GANs." },
+      { title: "Reinforcement Learning", desc: "Learning via interaction." },
+      { title: "Data Engineering for DS", desc: "Pipelines and ETL." },
+      { title: "AI Ethics and Fairness", desc: "Responsible AI practices." },
+    ],
+  },
+
+  "Software/Hardware Support": {
+    Beginner: [
+      { title: "Computer Hardware Basics", desc: "Understanding PC components." },
+      { title: "Operating System Essentials", desc: "Installation and configuration." },
+      { title: "Troubleshooting Fundamentals", desc: "Basic problem solving." },
+      { title: "Network Basics", desc: "Understanding networking principles." },
+      { title: "Customer Support Basics", desc: "Communication and ticketing." },
+    ],
+    Intermediate: [
+      { title: "Advanced Troubleshooting", desc: "Diagnosing hardware/software issues." },
+      { title: "Windows Server Management", desc: "Managing server environments." },
+      { title: "Linux System Administration", desc: "Command line and services." },
+      { title: "Network Security Basics", desc: "Protecting networks from threats." },
+      { title: "IT Support Tools", desc: "Remote desktop, ticketing systems." },
+      { title: "Hardware Repair Techniques", desc: "Fixing common PC problems." },
+    ],
+    Advanced: [
+      { title: "Enterprise IT Support", desc: "Large-scale system management." },
+      { title: "Virtualization Technologies", desc: "VMware, Hyper-V." },
+      { title: "Cloud Infrastructure Support", desc: "AWS and Azure basics." },
+      { title: "Advanced Network Security", desc: "Firewalls and intrusion detection." },
+      { title: "IT Service Management", desc: "ITIL and best practices." },
+    ],
+  },
+};
+
+export default courseData;
